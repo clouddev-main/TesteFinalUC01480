@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste de Avaliação - UC01480 Analisar evidências de ataques cibernéticos</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+min-height: 100vh;
+padding: 20px;
+}
+.container {
+max-width: 900px;
+margin: 0 auto;
+background: white;
+border-radius: 15px;
+box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+overflow: hidden;
+}
+.header {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+padding: 30px;
+text-align: center;
+}
+.header h1 {
+font-size: 28px;
+margin-bottom: 10px;
+}
+.header p {
+font-size: 16px;
+opacity: 0.9;
+}
+.info-box {
+background: #f8f9fa;
+padding: 20px;
+margin: 20px;
+border-left: 4px solid #667eea;
+border-radius: 5px;
+}
+.info-box h3 {
+color: #667eea;
+margin-bottom: 10px;
+}
+.student-info {
+padding: 20px;
+background: #f8f9fa;
+margin: 20px;
+border-radius: 10px;
+}
+.student-info input {
+width: 100%;
+padding: 12px;
+margin: 8px 0;
+border: 2px solid #ddd;
+border-radius: 5px;
+font-size: 16px;
+transition: border-color 0.3s;
+}
+.student-info input:focus {
+outline: none;
+border-color: #667eea;
+}
+.questions {
+padding: 20px;
+}
+.question {
+background: #f8f9fa;
+padding: 20px;
+margin-bottom: 20px;
+border-radius: 10px;
+border-left: 4px solid #667eea;
+}
+.question h3 {
+color: #333;
+margin-bottom: 15px;
+font-size: 18px;
+}
+.question pre {
+background: #2d2d2d;
+color: #f8f8f2;
+padding: 15px;
+border-radius: 5px;
+overflow-x: auto;
+margin: 10px 0;
+font-family: 'Courier New', monospace;
+font-size: 14px;
+line-height: 1.5;
+}
+.scenario {
+background: #fff8e1;
+border-left: 4px solid #ffa726;
+padding: 12px 15px;
+margin: 10px 0;
+border-radius: 5px;
+font-size: 15px;
+line-height: 1.5;
+}
+.scenario strong {
+color: #e65100;
+}
+.options {
+margin-top: 15px;
+}
+.option {
+display: flex;
+align-items: center;
+padding: 12px;
+margin: 8px 0;
+background: white;
+border: 2px solid #ddd;
+border-radius: 5px;
+cursor: pointer;
+transition: all 0.3s;
+}
+.option:hover {
+border-color: #667eea;
+background: #f0f4ff;
+}
+.option input[type="radio"] {
+margin-right: 10px;
+cursor: pointer;
+width: 20px;
+height: 20px;
+}
+.option label {
+cursor: pointer;
+flex: 1;
+font-size: 16px;
+}
+.submit-section {
+padding: 30px;
+text-align: center;
+background: #f8f9fa;
+}
+.submit-btn {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+padding: 15px 40px;
+font-size: 18px;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+transition: transform 0.3s, box-shadow 0.3s;
+font-weight: bold;
+}
+.submit-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+.submit-btn:disabled {
+background: #ccc;
+cursor: not-allowed;
+transform: none;
+}
+.pdf-btn {
+background: white;
+color: #667eea;
+padding: 15px 40px;
+font-size: 18px;
+border: 2px solid #667eea;
+border-radius: 30px;
+cursor: pointer;
+transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+font-weight: bold;
+}
+.pdf-btn:hover {
+background: #f0f4ff;
+transform: translateY(-2px);
+box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+}
+.pdf-btn.highlight {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+border-color: transparent;
+animation: pulse 1.2s ease-in-out 3;
+}
+.btn-row {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 12px;
+}
+.progress {
+background: #e0e0e0;
+height: 8px;
+border-radius: 4px;
+margin: 20px;
+overflow: hidden;
+}
+.progress-bar {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+height: 100%;
+width: 0%;
+transition: width 0.3s;
+}
+.unit-header {
+background: #667eea;
+color: white;
+padding: 15px 20px;
+margin: 20px 20px 0 20px;
+border-radius: 10px 10px 0 0;
+font-weight: bold;
+font-size: 18px;
+}
+.message {
+padding: 15px;
+margin: 20px;
+border-radius: 5px;
+display: none;
+}
+.message.success {
+background: #d4edda;
+border-left: 4px solid #28a745;
+color: #155724;
+}
+.message.error {
+background: #f8d7da;
+border-left: 4px solid #dc3545;
+color: #721c24;
+}
+.loading {
+display: none;
+text-align: center;
+padding: 20px;
+}
+.spinner {
+border: 4px solid #f3f3f3;
+border-top: 4px solid #667eea;
+border-radius: 50%;
+width: 40px;
+height: 40px;
+animation: spin 1s linear infinite;
+margin: 0 auto;
+}
+@keyframes spin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+.countdown-timer {
+position: fixed;
+top: 20px;
+right: 20px;
+background: rgba(255, 255, 255, 0.95);
+color: #333;
+padding: 15px 25px;
+border-radius: 10px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+z-index: 1000;
+text-align: center;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+transition: background 0.5s, color 0.5s;
+}
+.countdown-timer .timer-label {
+font-size: 12px;
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 5px;
+font-weight: 600;
+}
+.countdown-timer .timer-display {
+font-size: 28px;
+font-weight: bold;
+font-variant-numeric: tabular-nums;
+}
+.countdown-timer.yellow {
+background: #f0ad4e;
+color: #fff;
+}
+.countdown-timer.red {
+background: #d9534f;
+color: #fff;
+animation: pulse 1s infinite;
+}
+@keyframes pulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.05); }
+}
+.lock-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+z-index: 9999;
+display: flex;
+justify-content: center;
+align-items: center;
+text-align: center;
+}
+.lock-content {
+background: white;
+padding: 50px 40px;
+border-radius: 20px;
+box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+max-width: 550px;
+width: 90%;
+}
+.lock-content .lock-icon {
+font-size: 64px;
+margin-bottom: 20px;
+}
+.lock-content h2 {
+color: #333;
+font-size: 24px;
+margin-bottom: 15px;
+}
+.lock-content p {
+color: #666;
+font-size: 16px;
+margin-bottom: 10px;
+line-height: 1.6;
+}
+.lock-content .lock-countdown {
+font-size: 32px;
+font-weight: bold;
+color: #667eea;
+margin-top: 20px;
+font-variant-numeric: tabular-nums;
+}
+</style>
+</head>
+<body>
+
+<div class="lock-overlay" id="lockOverlay">
+<div class="lock-content">
+<div class="lock-icon">🔒</div>
+<h2>Teste ainda não disponível</h2>
+<p>Este teste só poderá ser iniciado a partir de:</p>
+<p><strong id="lockDateLabel">--</strong></p>
+<p style="margin-top: 15px;">O teste abrirá automaticamente em:</p>
+<div class="lock-countdown" id="lockCountdown">--:--:--</div>
+</div>
+</div>
+
+<div class="countdown-timer" id="countdownTimer" style="display:none;">
+<div class="timer-label">⏱ Tempo Restante</div>
+<div class="timer-display" id="timerDisplay">60:00</div>
+</div>
+
+<div class="container" id="testContainer" style="display:none;">
+<div class="header">
+<p style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">Escola Tecnológica e Profissional de Sicó</p>
+<p style="font-size: 14px; margin-bottom: 3px;">CET - Técnico(a) Especialista em Cibersegurança</p>
+<p style="font-size: 14px; margin-bottom: 15px;">UC01480 - Analisar evidências de ataques cibernéticos</p>
+<h1>📝 Teste de Avaliação</h1>
+<p>20 Questões | 45 minutos + 15 minutos de tolerância</p>
+</div>
+
+<div class="info-box">
+<h3>📋 Instruções</h3>
+<ul style="margin-left: 20px; line-height: 1.8;">
+<li>O teste tem 20 questões de escolha múltipla</li>
+<li>Cada questão vale 5 pontos (Total: 100 pontos)</li>
+<li>Assinale apenas UMA resposta por questão</li>
+<li>Pode rever as suas respostas antes de submeter</li>
+<li>Após submeter não é possível alterar</li>
+<li>As questões cobrem as sessões 1 a 8 da UC e incluem cenários práticos com logs reais</li>
+</ul>
+</div>
+
+<div class="student-info">
+<h3 style="color: #667eea; margin-bottom: 15px;">👤 Dados do Formando</h3>
+<input type="text" id="studentName" placeholder="Nome completo *" required>
+<input type="text" id="studentNumber" placeholder="CETCS - Número *" required>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<form id="testForm">
+
+<!-- PARTE 1 - EVIDÊNCIAS E LOGS DO SISTEMA OPERATIVO -->
+<div class="unit-header">📚 PARTE 1 - Evidências e Logs do Sistema Operativo (5 questões)</div>
+<div class="questions">
+<div class="question">
+<h3>1. O que distingue uma prova de uma simples evidência digital?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q1" value="a" id="q1a"><label for="q1a">a) A prova é obrigatoriamente um ficheiro de log, enquanto a evidência pode ser qualquer tipo de dado</label></div>
+<div class="option"><input type="radio" name="q1" value="b" id="q1b"><label for="q1b">b) A prova é uma evidência recolhida e preservada segundo regras, com cadeia de custódia documentada</label></div>
+<div class="option"><input type="radio" name="q1" value="c" id="q1c"><label for="q1c">c) A evidência só passa a existir depois de o incidente ser confirmado pela equipa de resposta</label></div>
+<div class="option"><input type="radio" name="q1" value="d" id="q1d"><label for="q1d">d) Não existe diferença: em investigação forense os dois termos são sinónimos</label></div>
+</div>
+</div>
+<div class="question">
+<h3>2. Segundo a ordem de volatilidade (RFC 3227), o que deve ser recolhido em primeiro lugar numa máquina comprometida que ainda está ligada?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q2" value="a" id="q2a"><label for="q2a">a) Uma imagem completa do disco rígido</label></div>
+<div class="option"><input type="radio" name="q2" value="b" id="q2b"><label for="q2b">b) Os registos remotos e as cópias de segurança</label></div>
+<div class="option"><input type="radio" name="q2" value="c" id="q2c"><label for="q2c">c) Os eventos que já foram enviados para o SIEM</label></div>
+<div class="option"><input type="radio" name="q2" value="d" id="q2d"><label for="q2d">d) O conteúdo da memória RAM, os processos e as ligações de rede ativas</label></div>
+</div>
+</div>
+<div class="question">
+<h3>3. Em que registo do Windows fica o evento 7045 (instalação de um novo serviço)?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q3" value="a" id="q3a"><label for="q3a">a) System</label></div>
+<div class="option"><input type="radio" name="q3" value="b" id="q3b"><label for="q3b">b) Security</label></div>
+<div class="option"><input type="radio" name="q3" value="c" id="q3c"><label for="q3c">c) Application</label></div>
+<div class="option"><input type="radio" name="q3" value="d" id="q3d"><label for="q3d">d) Microsoft-Windows-PowerShell/Operational</label></div>
+</div>
+</div>
+<div class="question">
+<h3>4. Cenário:</h3>
+<div class="scenario">
+<strong>Cenário:</strong> Um analista procura, num servidor Windows, os eventos <code>4688</code> (criação de processos) das últimas 48 horas e obtém zero resultados. O servidor esteve sempre a funcionar e os eventos <code>4624</code> do mesmo período aparecem normalmente.
+</div>
+<p>Qual é a explicação mais provável?</p>
+<div class="options">
+<div class="option"><input type="radio" name="q4" value="a" id="q4a"><label for="q4a">a) O servidor não executou nenhum processo novo nesse período</label></div>
+<div class="option"><input type="radio" name="q4" value="b" id="q4b"><label for="q4b">b) Um atacante apagou seletivamente os eventos 4688</label></div>
+<div class="option"><input type="radio" name="q4" value="c" id="q4c"><label for="q4c">c) A auditoria de criação de processos não está ativa na política de auditoria do servidor</label></div>
+<div class="option"><input type="radio" name="q4" value="d" id="q4d"><label for="q4d">d) O evento 4688 só é gerado nos controladores de domínio</label></div>
+</div>
+</div>
+<div class="question">
+<h3>5. Num servidor Linux (Debian/Ubuntu), onde procuraria primeiro as tentativas falhadas de autenticação por SSH?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q5" value="a" id="q5a"><label for="q5a">a) Em <code>/var/log/kern.log</code></label></div>
+<div class="option"><input type="radio" name="q5" value="b" id="q5b"><label for="q5b">b) Em <code>/var/log/auth.log</code> ou com <code>journalctl -u ssh</code></label></div>
+<div class="option"><input type="radio" name="q5" value="c" id="q5c"><label for="q5c">c) Em <code>/var/log/dpkg.log</code></label></div>
+<div class="option"><input type="radio" name="q5" value="d" id="q5d"><label for="q5d">d) No ficheiro de configuração <code>/etc/ssh/sshd_config</code></label></div>
+</div>
+</div>
+</div>
+
+<!-- PARTE 2 - LOGS DE REDE, INFRAESTRUTURA E APLICAÇÃO -->
+<div class="unit-header">📚 PARTE 2 - Logs de Rede, Infraestrutura e Aplicação (5 questões)</div>
+<div class="questions">
+<div class="question">
+<h3>6. Cenário:</h3>
+<div class="scenario">
+<strong>Cenário:</strong> Às 22:47 UTC, um evento <code>4625</code> num servidor indica como origem o endereço <code>10.0.20.57</code>, atribuído por DHCP. É preciso saber que utilizador estava a usar essa máquina.
+</div>
+<p>Qual é o procedimento correto?</p>
+<div class="options">
+<div class="option"><input type="radio" name="q6" value="a" id="q6a"><label for="q6a">a) Perguntar ao DNS o nome associado ao IP e assumir que o utilizador é o habitual dono desse PC</label></div>
+<div class="option"><input type="radio" name="q6" value="b" id="q6b"><label for="q6b">b) Consultar no Active Directory o último logon de qualquer utilizador, independentemente da hora</label></div>
+<div class="option"><input type="radio" name="q6" value="c" id="q6c"><label for="q6c">c) Encontrar no DHCP a concessão do IP que cobre as 22:47 e, depois, no AD, o logon nessa máquina à mesma hora</label></div>
+<div class="option"><input type="radio" name="q6" value="d" id="q6d"><label for="q6d">d) Bloquear o IP na firewall, porque só assim é possível identificar o utilizador</label></div>
+</div>
+</div>
+<div class="question">
+<h3>7. Que padrão nos registos de DNS é um indicador clássico de um túnel DNS (DNS tunneling)?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q7" value="a" id="q7a"><label for="q7a">a) Muitas consultas frequentes, com subdomínios longos e de aspeto aleatório, para o mesmo domínio</label></div>
+<div class="option"><input type="radio" name="q7" value="b" id="q7b"><label for="q7b">b) Consultas a domínios conhecidos, como microsoft.com, durante o horário laboral</label></div>
+<div class="option"><input type="radio" name="q7" value="c" id="q7c"><label for="q7c">c) Uma única consulta falhada (NXDOMAIN) feita por um posto de trabalho</label></div>
+<div class="option"><input type="radio" name="q7" value="d" id="q7d"><label for="q7d">d) Consultas do tipo A ao nome do próprio controlador de domínio</label></div>
+</div>
+</div>
+<div class="question">
+<h3>8. Cenário:</h3>
+<div class="scenario">
+<strong>Cenário:</strong> No <code>access.log</code> de um servidor web aparecem, em poucos segundos e do mesmo IP:<br><code>GET /admin/ 404</code> · <code>GET /backup.zip 404</code> · <code>GET /.git/config 404</code> · <code>GET /wp-login.php 404</code> · <code>GET /old/ 404</code><br>O user-agent é <code>gobuster/3.6</code>.
+</div>
+<p>Que atividade está a ser registada?</p>
+<div class="options">
+<div class="option"><input type="radio" name="q8" value="a" id="q8a"><label for="q8a">a) Uma tentativa de injeção SQL</label></div>
+<div class="option"><input type="radio" name="q8" value="b" id="q8b"><label for="q8b">b) Um utilizador legítimo que se enganou ao escrever o endereço</label></div>
+<div class="option"><input type="radio" name="q8" value="c" id="q8c"><label for="q8c">c) Um ataque de negação de serviço (DoS)</label></div>
+<div class="option"><input type="radio" name="q8" value="d" id="q8d"><label for="q8d">d) Um varrimento (enumeração) de diretórios e ficheiros escondidos</label></div>
+</div>
+</div>
+<div class="question">
+<h3>9. Que padrão num URL indica uma tentativa de path traversal?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q9" value="a" id="q9a"><label for="q9a">a) <code>?id=1' OR '1'='1</code></label></div>
+<div class="option"><input type="radio" name="q9" value="b" id="q9b"><label for="q9b">b) <code>../../etc/passwd</code> ou a forma codificada <code>%2e%2e%2f</code></label></div>
+<div class="option"><input type="radio" name="q9" value="c" id="q9c"><label for="q9c">c) <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></label></div>
+<div class="option"><input type="radio" name="q9" value="d" id="q9d"><label for="q9d">d) <code>UNION SELECT username FROM users</code></label></div>
+</div>
+</div>
+<div class="question">
+<h3>10. No log de um proxy Squid, o que indica uma entrada com o código <code>TCP_DENIED</code>?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q10" value="a" id="q10a"><label for="q10a">a) O pedido de saída foi bloqueado pela política do proxy</label></div>
+<div class="option"><input type="radio" name="q10" value="b" id="q10b"><label for="q10b">b) O servidor de destino recusou a ligação TCP</label></div>
+<div class="option"><input type="radio" name="q10" value="c" id="q10c"><label for="q10c">c) O utilizador introduziu mal a palavra-passe da rede sem fios</label></div>
+<div class="option"><input type="radio" name="q10" value="d" id="q10d"><label for="q10d">d) O pedido foi servido a partir da cache do proxy</label></div>
+</div>
+</div>
+</div>
+
+<!-- PARTE 3 - TIMESTAMPS, EXPRESSÕES REGULARES E EXTRAÇÃO -->
+<div class="unit-header">📚 PARTE 3 - Timestamps, Expressões Regulares e Extração (5 questões)</div>
+<div class="questions">
+<div class="question">
+<h3>11. Cenário:</h3>
+<div class="scenario">
+<strong>Cenário:</strong> O servidor A, em Lisboa (horário de verão), regista <code>14/Oct/2026:22:47:10 +0100</code>. O servidor B, configurado em UTC, regista <code>2026-10-14T22:10:30Z</code>.
+</div>
+<p>Qual dos eventos ocorreu primeiro?</p>
+<div class="options">
+<div class="option"><input type="radio" name="q11" value="a" id="q11a"><label for="q11a">a) B, porque 22:10 é uma hora anterior a 22:47</label></div>
+<div class="option"><input type="radio" name="q11" value="b" id="q11b"><label for="q11b">b) Não é possível saber sem primeiro sincronizar os dois servidores por NTP</label></div>
+<div class="option"><input type="radio" name="q11" value="c" id="q11c"><label for="q11c">c) Ocorreram ao mesmo tempo, porque o fuso horário não altera o instante</label></div>
+<div class="option"><input type="radio" name="q11" value="d" id="q11d"><label for="q11d">d) A, porque convertido para UTC aconteceu às 21:47:10, antes das 22:10:30 de B</label></div>
+</div>
+</div>
+<div class="question">
+<h3>12. O que representa um timestamp em formato epoch Unix (por exemplo, <code>1792014430</code>)?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q12" value="a" id="q12a"><label for="q12a">a) O número de segundos desde o último arranque da máquina</label></div>
+<div class="option"><input type="radio" name="q12" value="b" id="q12b"><label for="q12b">b) O número de dias desde 1 de janeiro de 2000, em hora local</label></div>
+<div class="option"><input type="radio" name="q12" value="c" id="q12c"><label for="q12c">c) O número de segundos decorridos desde 1 de janeiro de 1970, às 00:00:00 UTC</label></div>
+<div class="option"><input type="radio" name="q12" value="d" id="q12d"><label for="q12d">d) Uma data em formato ISO 8601 sem indicação de fuso horário</label></div>
+</div>
+</div>
+<div class="question">
+<h3>13. Qual das expressões regulares identifica corretamente um endereço IPv4 numa linha de log, sem capturar partes de números maiores?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q13" value="a" id="q13a"><label for="q13a">a) <code>\b(\d{1,3}\.){3}\d{1,3}\b</code></label></div>
+<div class="option"><input type="radio" name="q13" value="b" id="q13b"><label for="q13b">b) <code>(\d{1,3}.){3}\d{1,3}</code></label></div>
+<div class="option"><input type="radio" name="q13" value="c" id="q13c"><label for="q13c">c) <code>\d+\.\d+</code></label></div>
+<div class="option"><input type="radio" name="q13" value="d" id="q13d"><label for="q13d">d) <code>[0-9]{4}\.[0-9]{4}</code></label></div>
+</div>
+</div>
+<div class="question">
+<h3>14. Na linha <code>"GET /a HTTP/1.1" 200 "https://x.pt/" "Mozilla/5.0"</code>, porque é que o padrão <code>"(.*)"</code> não captura apenas o pedido?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q14" value="a" id="q14a"><label for="q14a">a) Porque <code>.*</code> não aceita espaços</label></div>
+<div class="option"><input type="radio" name="q14" value="b" id="q14b"><label for="q14b">b) Porque o quantificador <code>*</code> é guloso e estende a captura até à última aspa da linha</label></div>
+<div class="option"><input type="radio" name="q14" value="c" id="q14c"><label for="q14c">c) Porque as aspas têm sempre de ser escapadas com uma barra invertida</label></div>
+<div class="option"><input type="radio" name="q14" value="d" id="q14d"><label for="q14d">d) Porque o PowerShell ignora os grupos de captura que estão entre aspas</label></div>
+</div>
+</div>
+<div class="question">
+<h3>15. Num filtro <code>grok</code> do LogStash, o que faz a expressão <code>%{IP:ip_origem}</code>?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q15" value="a" id="q15a"><label for="q15a">a) Bloqueia na firewall o endereço IP de origem</label></div>
+<div class="option"><input type="radio" name="q15" value="b" id="q15b"><label for="q15b">b) Converte o endereço IP no nome da máquina através do DNS</label></div>
+<div class="option"><input type="radio" name="q15" value="c" id="q15c"><label for="q15c">c) Ordena os eventos pelo endereço IP de origem</label></div>
+<div class="option"><input type="radio" name="q15" value="d" id="q15d"><label for="q15d">d) Aplica o padrão IP à linha e guarda o valor encontrado num campo chamado ip_origem</label></div>
+</div>
+</div>
+</div>
+
+<!-- PARTE 4 - CENTRALIZAÇÃO, SIEM E CENÁRIOS PRÁTICOS -->
+<div class="unit-header">📚 PARTE 4 - Centralização, SIEM e Cenários Práticos (5 questões)</div>
+<div class="questions">
+<div class="question">
+<h3>16. Qual é a principal razão de segurança para centralizar os registos num coletor?</h3>
+<div class="options">
+<div class="option"><input type="radio" name="q16" value="a" id="q16a"><label for="q16a">a) Reduzir o espaço ocupado nos discos dos servidores</label></div>
+<div class="option"><input type="radio" name="q16" value="b" id="q16b"><label for="q16b">b) Dispensar a configuração da política de auditoria nas máquinas</label></div>
+<div class="option"><input type="radio" name="q16" value="c" id="q16c"><label for="q16c">c) Os registos que já saíram para o coletor sobrevivem se um atacante limpar os registos locais</label></div>
+<div class="option"><input type="radio" name="q16" value="d" id="q16d"><label for="q16d">d) Permitir que cada utilizador consulte os seus próprios registos</label></div>
+</div>
+</div>
+<div class="question">
+<h3>17. Cenário:</h3>
+<div class="scenario">
+<strong>Cenário:</strong> Um coletor syslog recebe, a partir do endereço <code>192.168.56.12</code>, uma mensagem em que o campo do nome da máquina diz <code>SRV-WEB01</code>. O servidor SRV-WEB01 tem, na realidade, o endereço <code>192.168.56.11</code>.
+</div>
+<p>Como deve o coletor arquivar a mensagem para preservar a integridade da origem?</p>
+<div class="options">
+<div class="option"><input type="radio" name="q17" value="a" id="q17a"><label for="q17a">a) Na pasta SRV-WEB01, porque é o nome indicado na própria mensagem</label></div>
+<div class="option"><input type="radio" name="q17" value="b" id="q17b"><label for="q17b">b) Pelo IP de origem real da ligação (192.168.56.12), porque o nome escrito na mensagem pode ser falsificado</label></div>
+<div class="option"><input type="radio" name="q17" value="c" id="q17c"><label for="q17c">c) Descartando a mensagem, porque o UDP não permite identificar a origem</label></div>
+<div class="option"><input type="radio" name="q17" value="d" id="q17d"><label for="q17d">d) Na pasta do próprio coletor, porque é ele que grava o ficheiro</label></div>
+</div>
+</div>
+<div class="question">
+<h3>18. Cenário:</h3>
+<div class="scenario">
+<strong>Cenário:</strong> Num posto de trabalho, o SIEM mostra em sequência: <code>4624</code> com Logon Type 10 da conta <code>rececao</code> a partir de <code>10.0.20.57</code>; no mesmo segundo, <code>4672</code> para a mesma conta; três minutos depois, <code>4720</code> (conta <code>suporte_ti</code> criada) e <code>4732</code> (<code>suporte_ti</code> adicionada ao grupo Administrators).
+</div>
+<p>Qual é a interpretação mais correta?</p>
+<div class="options">
+<div class="option"><input type="radio" name="q18" value="a" id="q18a"><label for="q18a">a) Acesso remoto por RDP com uma conta com privilégios de administrador, seguido de persistência através de uma conta nova com privilégios</label></div>
+<div class="option"><input type="radio" name="q18" value="b" id="q18b"><label for="q18b">b) Um desbloqueio do ecrã seguido da instalação de um serviço do Windows Update</label></div>
+<div class="option"><input type="radio" name="q18" value="c" id="q18c"><label for="q18c">c) Um logon com credenciais em cache, sem contacto com o controlador de domínio</label></div>
+<div class="option"><input type="radio" name="q18" value="d" id="q18d"><label for="q18d">d) Atividade normal do arranque do Windows com a conta SYSTEM</label></div>
+</div>
+</div>
+<div class="question">
+<h3>19. Cenário:</h3>
+<div class="scenario">
+<strong>Cenário:</strong> Em cinco minutos, o SIEM regista a partir de <code>10.0.20.57</code> falhas de autenticação (<code>4625</code> e <code>4771</code>) em 40 contas diferentes, uma ou duas tentativas por conta. Nas contas inexistentes o Sub Status é <code>0xC0000064</code>; nas existentes é <code>0xC000006A</code>.
+</div>
+<p>Que tipo de ataque está a ser registado?</p>
+<div class="options">
+<div class="option"><input type="radio" name="q19" value="a" id="q19a"><label for="q19a">a) Um ataque de força bruta contra uma única conta</label></div>
+<div class="option"><input type="radio" name="q19" value="b" id="q19b"><label for="q19b">b) O bloqueio normal de uma conta por erro do próprio utilizador</label></div>
+<div class="option"><input type="radio" name="q19" value="c" id="q19c"><label for="q19c">c) Uma falha de sincronização do relógio que afeta o Kerberos</label></div>
+<div class="option"><input type="radio" name="q19" value="d" id="q19d"><label for="q19d">d) Password spraying: uma palavra-passe comum tentada em muitas contas, poucas vezes cada</label></div>
+</div>
+</div>
+<div class="question">
+<h3>20. Cenário:</h3>
+<div class="scenario">
+<strong>Cenário:</strong> Um analista carregou no Splunk um <code>access.log</code> de 14 de outubro e confirmou que foi indexado. Hoje, a pesquisa <code>index=uc01480 sourcetype=access_combined status=404</code>, feita com as opções por defeito, devolve 0 resultados.
+</div>
+<p>Qual é a causa mais provável?</p>
+<div class="options">
+<div class="option"><input type="radio" name="q20" value="a" id="q20a"><label for="q20a">a) O sourcetype access_combined não consegue extrair o campo status</label></div>
+<div class="option"><input type="radio" name="q20" value="b" id="q20b"><label for="q20b">b) O índice está corrompido e é necessário reinstalar o Splunk</label></div>
+<div class="option"><input type="radio" name="q20" value="c" id="q20c"><label for="q20c">c) O seletor de tempo limita a pesquisa às últimas 24 horas e os eventos são de outubro</label></div>
+<div class="option"><input type="radio" name="q20" value="d" id="q20d"><label for="q20d">d) A linguagem SPL não permite pesquisar logs de servidores web</label></div>
+</div>
+</div>
+</div>
+
+<div class="submit-section">
+<div class="loading" id="loading">
+<div class="spinner"></div>
+<p style="margin-top: 10px;">A submeter teste...</p>
+</div>
+<div class="message" id="message"></div>
+<div class="btn-row">
+<button type="submit" class="submit-btn" id="submitBtn">📤 Submeter Teste</button>
+<button type="button" class="pdf-btn" id="pdfBtn">📄 Gerar PDF com as respostas</button>
+</div>
+<p style="margin-top: 15px; color: #666;">Certifique-se de que respondeu a todas as questões antes de submeter.</p>
+<p style="margin-top: 5px; color: #888; font-size: 14px;">O PDF serve de comprovativo das respostas dadas e pode ser gerado antes ou depois de submeter.</p>
+</div>
+
+</form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+// Prevenir saída/refresh acidental da página
+window.addEventListener('beforeunload', function(e) {
+e.preventDefault();
+e.returnValue = '';
+});
+
+// =====================================================================
+// CONFIGURAÇÃO — confirmar/alterar antes de publicar
+// =====================================================================
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwobuMgSlwlBL4kuK0Ioq1dE1bpyemv6P0C9BP0cyB0EPS8avC4oj8nsDYf7cB1dM17/exec';
+
+const form = document.getElementById('testForm');
+const submitBtn = document.getElementById('submitBtn');
+const loading = document.getElementById('loading');
+const message = document.getElementById('message');
+const progressBar = document.getElementById('progressBar');
+const pdfBtn = document.getElementById('pdfBtn');
+
+// Total de questões
+const TOTAL_QUESTIONS = 20;
+
+// Instantâneo da submissão — necessário porque o formulário é limpo após submeter
+let lastSubmission = null;
+
+// Atualizar barra de progresso
+const radios = document.querySelectorAll('input[type="radio"]');
+radios.forEach(radio => {
+radio.addEventListener('change', updateProgress);
+});
+
+function updateProgress() {
+let answered = 0;
+for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+if (document.querySelector(`input[name="q${i}"]:checked`)) {
+answered++;
+}
+}
+const percentage = (answered / TOTAL_QUESTIONS) * 100;
+progressBar.style.width = percentage + '%';
+}
+
+form.addEventListener('submit', async (e) => {
+e.preventDefault();
+
+const studentName = document.getElementById('studentName').value.trim();
+const studentNumber = document.getElementById('studentNumber').value.trim();
+const studentClass = "UC01480 - Analisar evidências de ataques cibernéticos";
+
+if (!studentName || !studentNumber) {
+showMessage('Por favor, preencha todos os dados do formando!', 'error');
+return;
+}
+
+// Verificar se todas as questões foram respondidas
+const unanswered = [];
+for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+unanswered.push(i);
+}
+}
+
+if (unanswered.length > 0) {
+const proceed = confirm(`Ainda faltam ${unanswered.length} questão(ões) por responder (Questões: ${unanswered.join(', ')}).\n\nDeseja submeter o teste mesmo assim?`);
+if (!proceed) {
+return;
+}
+}
+
+// Respostas corretas
+const correctAnswers = {
+q1:'b', q2:'d', q3:'a', q4:'c', q5:'b',
+q6:'c', q7:'a', q8:'d', q9:'b', q10:'a',
+q11:'d', q12:'c', q13:'a', q14:'b', q15:'d',
+q16:'c', q17:'b', q18:'a', q19:'d', q20:'c'
+};
+
+// Recolher respostas e calcular classificação
+const answers = {};
+let correctCount = 0;
+
+for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+const selected = document.querySelector(`input[name="q${i}"]:checked`);
+answers[`q${i}`] = selected ? selected.value : '';
+if (selected && selected.value === correctAnswers[`q${i}`]) {
+correctCount++;
+}
+}
+
+const classification = correctCount * 5; // cada questão vale 5 pontos, máximo 100
+
+// Preparar dados
+const data = {
+timestamp: new Date().toLocaleString('pt-PT'),
+name: studentName,
+number: studentNumber,
+class: studentClass,
+...answers,
+classification: classification + ' / 100'
+};
+
+// Submeter
+submitBtn.disabled = true;
+loading.style.display = 'block';
+message.style.display = 'none';
+
+try {
+const response = await fetch(GOOGLE_SCRIPT_URL, {
+method: 'POST',
+mode: 'no-cors',
+headers: {
+'Content-Type': 'application/json',
+},
+body: JSON.stringify(data)
+});
+
+lastSubmission = { ...data, submetido: true };
+showMessage('✅ Teste submetido com sucesso! Classificação: ' + data.classification +
+  ' (' + correctCount + ' de ' + TOTAL_QUESTIONS + ' respostas certas). Pode agora gerar o PDF com as suas respostas.',
+  'success', true);
+pdfBtn.classList.add('highlight');
+form.reset();
+progressBar.style.width = '0%';
+} catch (error) {
+showMessage('❌ Erro ao submeter. Verifique a configuração ou tente novamente.', 'error');
+submitBtn.disabled = false;
+} finally {
+loading.style.display = 'none';
+}
+});
+
+// =====================================================================
+// GERAÇÃO DO PDF COM AS RESPOSTAS
+// =====================================================================
+
+// Texto da opção escolhida, sem a letra inicial ("a) ")
+function textoDaOpcao(q, letra) {
+const lbl = document.querySelector('label[for="' + q + letra + '"]');
+if (!lbl) return '';
+return lbl.textContent.replace(/^\s*[a-d]\)\s*/, '').replace(/\s+/g, ' ').trim();
+}
+
+// Lê o estado atual do formulário
+function recolherEstadoAtual() {
+const answers = {};
+for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+const sel = document.querySelector(`input[name="q${i}"]:checked`);
+answers[`q${i}`] = sel ? sel.value : '';
+}
+return {
+timestamp: new Date().toLocaleString('pt-PT'),
+name: document.getElementById('studentName').value.trim(),
+number: document.getElementById('studentNumber').value.trim(),
+class: "UC01480 - Analisar evidências de ataques cibernéticos",
+...answers,
+classification: null,
+submetido: false
+};
+}
+
+pdfBtn.addEventListener('click', () => {
+// Depois de submeter usa-se o instantâneo, porque o formulário foi limpo
+const dados = lastSubmission || recolherEstadoAtual();
+
+if (!dados.name || !dados.number) {
+showMessage('Preencha o nome e o número antes de gerar o PDF.', 'error');
+return;
+}
+
+const semResposta = [];
+for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+if (!dados[`q${i}`]) semResposta.push(i);
+}
+
+try {
+gerarPDF(dados, semResposta);
+} catch (err) {
+// Se a biblioteca não tiver carregado, recorre à impressão do navegador
+console.error(err);
+showMessage('Não foi possível gerar o PDF. A abrir a janela de impressão — escolha "Guardar como PDF".', 'error');
+setTimeout(() => window.print(), 800);
+}
+});
+
+function gerarPDF(dados, semResposta) {
+const { jsPDF } = window.jspdf;
+const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+const M = 18;            // margem
+const LARGURA = 210 - M * 2;
+let y = 18;
+
+// Cabeçalho
+doc.setFillColor(102, 126, 234);
+doc.rect(0, 0, 210, 32, 'F');
+doc.setTextColor(255, 255, 255);
+doc.setFont('helvetica', 'bold');
+doc.setFontSize(13);
+doc.text('Escola Tecnológica e Profissional de Sicó', 105, 12, { align: 'center' });
+doc.setFont('helvetica', 'normal');
+doc.setFontSize(9);
+doc.text('CET - Técnico(a) Especialista em Cibersegurança', 105, 18, { align: 'center' });
+doc.setFont('helvetica', 'bold');
+doc.setFontSize(10);
+doc.text('UC01480 - Analisar evidências de ataques cibernéticos', 105, 25, { align: 'center' });
+
+y = 44;
+doc.setTextColor(40, 40, 40);
+doc.setFont('helvetica', 'bold');
+doc.setFontSize(15);
+doc.text('Comprovativo de Respostas', M, y);
+
+// Identificação
+y += 9;
+doc.setDrawColor(102, 126, 234);
+doc.setLineWidth(0.6);
+doc.line(M, y, 210 - M, y);
+
+y += 7;
+doc.setFontSize(10);
+const linhas = [
+['Formando', dados.name],
+['Número', dados.number],
+['Data e hora', dados.timestamp],
+['Estado', dados.submetido ? 'Teste submetido' : 'Ainda não submetido']
+];
+linhas.forEach(([r, v]) => {
+doc.setFont('helvetica', 'bold');
+doc.text(r + ':', M, y);
+doc.setFont('helvetica', 'normal');
+doc.text(String(v), M + 30, y);
+y += 6;
+});
+
+if (dados.classification) {
+doc.setFont('helvetica', 'bold');
+doc.text('Classificação:', M, y);
+doc.text(String(dados.classification), M + 30, y);
+y += 6;
+}
+
+// Tabela de respostas
+y += 4;
+doc.setFillColor(102, 126, 234);
+doc.rect(M, y, LARGURA, 7, 'F');
+doc.setTextColor(255, 255, 255);
+doc.setFont('helvetica', 'bold');
+doc.setFontSize(9);
+doc.text('Q', M + 3, y + 4.8);
+doc.text('Resp.', M + 11, y + 4.8);
+doc.text('Opção assinalada', M + 24, y + 4.8);
+y += 7;
+
+doc.setTextColor(40, 40, 40);
+doc.setFontSize(8);
+
+for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+const letra = dados[`q${i}`];
+const alturaLinha = 8;
+
+if (y + alturaLinha > 270) { doc.addPage(); y = 20; }
+
+if (i % 2 === 0) {
+doc.setFillColor(244, 246, 250);
+doc.rect(M, y, LARGURA, alturaLinha, 'F');
+}
+
+doc.setFont('helvetica', 'bold');
+doc.text(String(i), M + 3, y + 5.2);
+
+if (letra) {
+doc.text(letra.toUpperCase(), M + 13, y + 5.2);
+doc.setFont('helvetica', 'normal');
+let txt = textoDaOpcao('q' + i, letra);
+// Truncar para caber numa linha
+const max = LARGURA - 27;
+while (doc.getTextWidth(txt) > max && txt.length > 10) {
+txt = txt.slice(0, -6);
+}
+if (txt !== textoDaOpcao('q' + i, letra)) txt += '...';
+doc.text(txt, M + 24, y + 5.2);
+} else {
+doc.setTextColor(190, 60, 60);
+doc.text('—', M + 13, y + 5.2);
+doc.setFont('helvetica', 'italic');
+doc.text('Sem resposta', M + 24, y + 5.2);
+doc.setTextColor(40, 40, 40);
+}
+
+doc.setDrawColor(225, 228, 235);
+doc.setLineWidth(0.2);
+doc.line(M, y + alturaLinha, 210 - M, y + alturaLinha);
+y += alturaLinha;
+}
+
+// Aviso de questões em falta
+if (semResposta.length > 0) {
+y += 6;
+doc.setFont('helvetica', 'bold');
+doc.setFontSize(9);
+doc.setTextColor(190, 60, 60);
+doc.text('Questões sem resposta: ' + semResposta.join(', '), M, y);
+doc.setTextColor(40, 40, 40);
+}
+
+// Rodapé
+doc.setFont('helvetica', 'italic');
+doc.setFontSize(8);
+doc.setTextColor(120, 120, 120);
+doc.text('Documento gerado automaticamente pela plataforma de avaliação. Não dispensa o registo da submissão.',
+105, 287, { align: 'center' });
+
+// Nome do ficheiro
+const nomeLimpo = dados.name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_');
+doc.save('UC01480_Respostas_' + nomeLimpo + '.pdf');
+
+showMessage('📄 PDF gerado com as suas respostas.', 'success');
+}
+
+let messageTimer = null;
+function showMessage(text, type, persistente) {
+message.textContent = text;
+message.className = 'message ' + type;
+message.style.display = 'block';
+clearTimeout(messageTimer);
+// A mensagem com o resultado final fica visível; as restantes desaparecem ao fim de 5 s
+if (!persistente) {
+messageTimer = setTimeout(() => {
+message.style.display = lastSubmission ? 'block' : 'none';
+if (lastSubmission) {
+message.textContent = '✅ Teste submetido. Classificação: ' + lastSubmission.classification + '.';
+message.className = 'message success';
+}
+}, 5000);
+}
+}
+</script>
+
+<script>
+(function() {
+// =====================================================================
+// DATA E HORA DE INÍCIO DO TESTE — ALTERAR ANTES DE PUBLICAR
+// Formato: 'AAAA-MM-DDTHH:MM:SS'
+// =====================================================================
+const startDate = new Date('2026-12-01T19:15:00');
+
+const lockOverlay = document.getElementById('lockOverlay');
+const lockCountdown = document.getElementById('lockCountdown');
+const lockDateLabel = document.getElementById('lockDateLabel');
+const testContainer = document.getElementById('testContainer');
+const timerBox = document.getElementById('countdownTimer');
+const timerDisplay = document.getElementById('timerDisplay');
+
+// Mostrar a data de abertura por extenso, a partir da constante acima
+lockDateLabel.textContent = startDate.toLocaleString('pt-PT', {
+day: 'numeric', month: 'long', year: 'numeric',
+hour: '2-digit', minute: '2-digit'
+});
+
+function checkLock() {
+const now = new Date();
+const diff = startDate - now;
+
+if (diff <= 0) {
+// Teste disponível — desbloquear
+lockOverlay.style.display = 'none';
+testContainer.style.display = '';
+timerBox.style.display = '';
+clearInterval(lockInterval);
+startExamTimer();
+} else {
+// Contagem decrescente até à abertura
+const h = Math.floor(diff / 3600000);
+const m = Math.floor((diff % 3600000) / 60000);
+const s = Math.floor((diff % 60000) / 1000);
+lockCountdown.textContent =
+String(h).padStart(2, '0') + ':' +
+String(m).padStart(2, '0') + ':' +
+String(s).padStart(2, '0');
+}
+}
+
+const lockInterval = setInterval(checkLock, 1000);
+checkLock();
+
+function startExamTimer() {
+// 60 minutos (45 + 15 de tolerância)
+let totalSeconds = 60 * 60;
+
+function updateTimer() {
+if (totalSeconds <= 0) {
+timerDisplay.textContent = '00:00';
+clearInterval(examInterval);
+return;
+}
+totalSeconds--;
+const minutes = Math.floor(totalSeconds / 60);
+const seconds = totalSeconds % 60;
+timerDisplay.textContent = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+
+timerBox.classList.remove('yellow', 'red');
+if (totalSeconds <= 10 * 60) {
+timerBox.classList.add('red');
+} else if (totalSeconds <= 25 * 60) {
+timerBox.classList.add('yellow');
+}
+}
+
+const examInterval = setInterval(updateTimer, 1000);
+}
+})();
+</script>
+
+</body>
+</html>
